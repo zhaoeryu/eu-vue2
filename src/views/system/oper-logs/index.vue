@@ -156,7 +156,7 @@ export default {
   },
   computed: {
     businessTypeList() {
-      return BusinessTypeEnums.values()
+      return BusinessTypeEnums.options()
     }
   },
   mounted() {

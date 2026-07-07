@@ -41,10 +41,10 @@ export function createEnum(obj) {
   }
 
   /**
-   * 获取所有值
+   * 获取所有选项
    * @returns {any[]} 所有枚举项的数组
    */
-  enumObj.values = () => {
+  enumObj.options = () => {
     return Object.values(obj)
   }
 
@@ -54,6 +54,14 @@ export function createEnum(obj) {
    */
   enumObj.labels = () => {
     return Object.values(obj).map(({ label }) => label)
+  }
+
+  /**
+   * 获取所有值
+   * @returns {any[]} 所有枚举项的值的数组
+   */
+  enumObj.values = () => {
+    return Object.values(obj).map(({ value }) => value)
   }
 
   /**

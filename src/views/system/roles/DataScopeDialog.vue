@@ -143,7 +143,7 @@ export default {
       <el-form-item :label="$t('role.dataScopeDialog.form.dataScope')" prop="dataScope">
         <el-radio-group v-model="form.dataScope">
           <el-radio
-            v-for="item in dataScopeEnums.values()"
+            v-for="item in dataScopeEnums.options()"
             :key="item.value"
             :label="item.value"
           >{{ item.label }}</el-radio>
