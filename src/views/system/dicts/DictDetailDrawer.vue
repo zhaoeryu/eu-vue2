@@ -220,7 +220,5 @@ export default {
 </script>
 
 <style lang='scss' scoped>
-::v-deep .el-drawer__body {
-  padding: 0 16px 16px;
-}
+
 </style>

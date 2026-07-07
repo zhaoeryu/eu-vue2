@@ -96,7 +96,7 @@ export default {
         <el-col :span="12">
           <el-form-item :label="$t('sysNotice.edit.form.type')" prop="type">
             <el-radio-group v-model="form.type">
-              <el-radio v-for="item in noticeTypeEnums" :key="item.value" :label="item.value">{{ item.label }}</el-radio>
+              <el-radio v-for="item in noticeTypeEnums.values()" :key="item.value" :label="item.value">{{ item.label }}</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>

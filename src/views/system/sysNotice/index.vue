@@ -8,7 +8,7 @@
           </el-form-item>
           <el-form-item :label="$t('sysNotice.query.type')" prop="type">
             <el-select v-model="queryParams.type" :placeholder="$t('sysNotice.query.type.placeholder')" clearable filterable>
-              <el-option v-for="item in noticeTypeEnums" :key="item.value" :label="item.label" :value="item.value" />
+              <el-option v-for="item in noticeTypeEnums.values()" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item :label="$t('sysNotice.query.status')" prop="status">
@@ -196,7 +196,7 @@ export default {
       });
     },
     parseRowType(row) {
-      return this.$enumsParseLabel(NoticeTypeEnums, row.type, '')
+      return NoticeTypeEnums.getLabelByValue(row.type) || ''
     },
     onRowDetail(row) {
       this.$refs.sysNoticeViewDialog.open(row)

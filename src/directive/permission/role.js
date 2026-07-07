@@ -3,9 +3,9 @@ import { hasRole } from '@/utils/permission'
 export default {
   inserted(el, binding) {
     const { value, arg } = binding
-    const mode = arg || PermissionModeEnums.OR
+    const mode = arg || PermissionModeEnums.OR.value
 
-    if (!Object.values(PermissionModeEnums).includes(mode)) {
+    if (!PermissionModeEnums.validate(mode)) {
       throw new Error('请设置正确的权限检查模式')
     }
 

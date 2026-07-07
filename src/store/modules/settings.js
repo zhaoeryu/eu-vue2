@@ -13,7 +13,7 @@ const getters = {
   darkMode: (state) => state.theme.darkMode,
   enabledWatermark: (state) => state.theme.enabledWatermark,
   device: (state) => state.device,
-  isMobileDevice: (state) => state.device === DeviceTypeEnums.MOBILE,
+  isMobileDevice: (state) => state.device === DeviceTypeEnums.MOBILE.value,
   sidebarCollapsed: (state) => state.sidebarCollapsed
 }
 const mutations = {

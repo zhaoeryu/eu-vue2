@@ -90,7 +90,7 @@
           <el-table-column :label="$t('oper-logs.column.title')" prop="title" min-width="140" />
           <el-table-column :label="$t('oper-logs.column.businessType')" prop="businessType" min-width="100">
             <template #default="{ row }">
-              <el-tag type="info">{{ $enumsParseLabel(BusinessTypeEnums, row.businessType) }}</el-tag>
+              <el-tag type="info">{{ BusinessTypeEnums.getLabelByValue(row.businessType) }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column :label="$t('oper-logs.column.operName')" prop="operName" min-width="70" />
@@ -156,7 +156,7 @@ export default {
   },
   computed: {
     businessTypeList() {
-      return this.$enumsConvertToList(BusinessTypeEnums)
+      return BusinessTypeEnums.values()
     }
   },
   mounted() {

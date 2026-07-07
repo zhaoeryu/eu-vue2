@@ -52,11 +52,6 @@ Vue.use(directive)
 
 import { download } from '@/utils/request'
 import DataTimeRangePickerOptions from '@/utils/elementUI_DataTimeRange_PickerOptions'
-import {
-  enumsParse,
-  enumsParseLabel,
-  enumsConvertToList
-} from '@/utils/enums'
 import businessEnums from '@/utils/business-enums'
 import { defaultSetting } from '@/settings'
 import { hasPermission, hasRole } from '@/utils/permission'
@@ -65,9 +60,6 @@ import { EU_TABLE_COLUMN_FIELD_OPERATION } from '@/utils/constants'
 
 Vue.prototype.$download = download
 Vue.prototype.$DataTimeRangePickerOptions = DataTimeRangePickerOptions
-Vue.prototype.$enumsParse = enumsParse
-Vue.prototype.$enumsParseLabel = enumsParseLabel
-Vue.prototype.$enumsConvertToList = enumsConvertToList
 Vue.prototype.$enums = businessEnums
 Vue.prototype.defaultSetting = defaultSetting
 Vue.prototype.$permission = hasPermission

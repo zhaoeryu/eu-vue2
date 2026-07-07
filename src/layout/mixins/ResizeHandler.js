@@ -11,7 +11,7 @@ export default {
   },
   mounted() {
     const isMobile = this.$_isMobile()
-    store.dispatch('settings/toggleDevice', isMobile ? DeviceTypeEnums.MOBILE : DeviceTypeEnums.DESKTOP)
+    store.dispatch('settings/toggleDevice', isMobile ? DeviceTypeEnums.MOBILE.value : DeviceTypeEnums.DESKTOP.value)
     store.dispatch('settings/toggleCollapsed', this.$_isCollapse())
   },
   methods: {
@@ -28,7 +28,7 @@ export default {
     $_resizeHandler() {
       if (!document.hidden) {
         const isMobile = this.$_isMobile()
-        store.dispatch('settings/toggleDevice', isMobile ? DeviceTypeEnums.MOBILE : DeviceTypeEnums.DESKTOP)
+        store.dispatch('settings/toggleDevice', isMobile ? DeviceTypeEnums.MOBILE.value : DeviceTypeEnums.DESKTOP.value)
         store.dispatch('settings/toggleCollapsed', this.$_isCollapse())
       }
     }
