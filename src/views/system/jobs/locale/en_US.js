@@ -8,6 +8,7 @@ export default {
   'job.column.invokeClassName': 'Class',
   'job.column.methodName': 'Method',
   'job.column.status': 'Status',
+  'job.column.runEnv': 'Run Environment',
   'job.column.operation.exec': 'Exec',
   'job.column.operation.log': 'Log',
   'job.message.delete.batch.confirm': 'Confirm to delete the selected {length} records?',
@@ -63,6 +64,9 @@ export default {
   'job.edit.form.pauseAfterFailure': 'Pause After Failure',
   'job.edit.form.pauseAfterFailure.placeholder': 'Please select pause after failure',
   'job.edit.form.pauseAfterFailure.required': 'Please select pause after failure',
+  'job.edit.form.runEnv': 'Run Environment',
+  'job.edit.form.runEnv.placeholder': 'Select run environment, leave empty for all environments',
+  'job.edit.form.runEnv.all': 'All Environments',
   // log
   'job.log.title': 'Job Log',
   'job.log.query.execTime': 'Exec Time',

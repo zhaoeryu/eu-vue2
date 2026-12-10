@@ -1,5 +1,5 @@
 <script>
-import { add, update } from '@/api/system/job'
+import { add, envList, update } from '@/api/system/job'
 import i18n from '@/plugins/i18n'
 
 export default {
@@ -11,6 +11,10 @@ export default {
       // 执行方式：0：springBean，1：class
       invokeMode: 'springBean',
       formLoading: false,
+      // 可选的运行环境
+      envOptions: [],
+      // 运行环境多选值，提交时拼成英文逗号分隔的字符串
+      runEnvList: [],
       form: {
         jobName: null,
         jobGroup: null,
@@ -23,7 +27,8 @@ export default {
         misfirePolicy: 0,
         concurrent: 0,
         pauseAfterFailure: 0,
-        alarmEmail: null
+        alarmEmail: null,
+        runEnv: null
       },
       rules: {
         jobName: [
@@ -67,14 +72,23 @@ export default {
   methods: {
     open(row) {
       Object.assign(this.$data, this.$options.data())
+      this.loadEnvOptions()
       this.form = Object.assign(this.form, row)
+      this.runEnvList = this.form.runEnv ? this.form.runEnv.split(',').filter(item => !!item) : []
       this.show = true
+    },
+    loadEnvOptions() {
+      envList().then(res => {
+        this.envOptions = res.data || []
+      })
     },
     onSubmit() {
       this.$refs['form'].validate(valid => {
         if (!valid) {
           return false
         }
+
+        this.form.runEnv = this.runEnvList.length > 0 ? this.runEnvList.join(',') : null
 
         this.formLoading = true
         const reqPromise = this.form.id ? update(this.form) : add(this.form)
@@ -180,6 +194,21 @@ export default {
         <el-col :span="6">
           <el-form-item :label="$t('job.edit.form.pauseAfterFailure')" prop="pauseAfterFailure">
             <el-switch v-model="form.pauseAfterFailure" :active-value="1" :inactive-value="0" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item :label="$t('job.edit.form.runEnv')" prop="runEnv">
+            <el-select
+              v-model="runEnvList"
+              multiple
+              clearable
+              :placeholder="$t('job.edit.form.runEnv.placeholder')"
+              style="width: 100%"
+            >
+              <el-option v-for="item in envOptions" :key="item.value" :label="item.label" :value="item.value" />
+            </el-select>
           </el-form-item>
         </el-col>
       </el-row>

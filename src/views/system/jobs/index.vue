@@ -77,6 +77,14 @@
           <!--          </template>-->
           <!--        </el-table-column>-->
           <!--        <el-table-column prop="alarmEmail" label="告警邮箱"></el-table-column>-->
+          <el-table-column :label="$t('job.column.runEnv')">
+            <template #default="{ row }">
+              <template v-if="row.runEnv">
+                <el-tag v-for="env in row.runEnv.split(',')" :key="env" size="mini" style="margin-right: 4px;">{{ env }}</el-tag>
+              </template>
+              <el-tag v-else size="mini" type="info">{{ $t('job.edit.form.runEnv.all') }}</el-tag>
+            </template>
+          </el-table-column>
           <el-table-column prop="status" :label="$t('job.column.status')">
             <template #default="{ row }">
               <el-switch v-model="row.status" :active-value="0" :inactive-value="1" @change="onStatusChange(row)" />

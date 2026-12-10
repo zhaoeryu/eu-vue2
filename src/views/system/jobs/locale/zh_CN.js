@@ -8,6 +8,7 @@ export default {
   'job.column.invokeClassName': '执行类',
   'job.column.methodName': '执行方法',
   'job.column.status': '状态',
+  'job.column.runEnv': '运行环境',
   'job.column.operation.exec': '立即执行',
   'job.column.operation.log': '日志',
   'job.message.delete.batch.confirm': '确认要删除选中的{length}条记录吗？',
@@ -63,6 +64,9 @@ export default {
   'job.edit.form.pauseAfterFailure': '失败后暂停',
   'job.edit.form.pauseAfterFailure.placeholder': '请选择失败后暂停',
   'job.edit.form.pauseAfterFailure.required': '请选择失败后暂停',
+  'job.edit.form.runEnv': '运行环境',
+  'job.edit.form.runEnv.placeholder': '请选择运行环境，不选表示全部环境',
+  'job.edit.form.runEnv.all': '全部环境',
   // log
   'job.log.title': '执行日志',
   'job.log.query.execTime': '执行时间',

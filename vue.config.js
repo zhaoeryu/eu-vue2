@@ -15,7 +15,7 @@ module.exports = defineConfig({
       overlay: false
     }
   },
-  configureWebpack: config => {
+  configureWebpack: () => {
     // 生产环境下对编译后的文件进行gzip压缩
     if (process.env.NODE_ENV === 'production') {
       return {
